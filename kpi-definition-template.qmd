@@ -1,0 +1,79 @@
+---
+title: "KPI Definition Template"
+author: "Frequentist.org"
+# date: "2026-01-28"
+format:
+  pdf:
+    papersize: a4
+    # page-margins: 1cm
+    keep-tex: true
+    geometry:
+      - top=20mm
+      - left=20mm
+      - right=20mm
+      - heightrounded 
+include-in-header:
+      text: |
+        \usepackage{ragged2e}
+        \usepackage{array}
+        \pagenumbering{gobble}
+---
+
+```{=latex}
+
+
+\bgroup
+\def\arraystretch{1.2}
+
+\begin{longtable}
+    []{@{} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.27}} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.31}} >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.42}}@{}}
+    \toprule\noalign{}
+    \begin{minipage}[b]{\linewidth}
+        \raggedright \textbf{Section}
+    \end{minipage}
+    &
+    \begin{minipage}[b]{\linewidth}
+        \raggedright \textbf{Field}
+    \end{minipage}
+    &
+    \begin{minipage}[b]{\linewidth}
+        \raggedright \textbf{Description / Example}
+    \end{minipage}
+    \\ \midrule\noalign{} \endhead \bottomrule\noalign{} \endlastfoot 
+    
+    \textbf{1.  Strategic Context} & \textbf{Business Objective} \newline  & \emph{e.g., Increase long-term
+    customer value.} \\ \cline{2-3} & \textbf{The ``So What?''} & \emph{If this
+    drops 15\%, we pause ad spend and audit the onboarding funnel.} \\ \midrule\noalign{}
+    
+    \textbf{2. Definition} & \textbf{KPI Name} \newline & \emph{e.g., 90-Day Repeat
+    Purchase Rate} \\ \cline{2-3} & \textbf{Indicator Type} \newline & \emph{Lead / Lag /
+    Diagnostic} \\ \cline{2-3}\noalign{} & \textbf{Formula (Plain English)} & \emph{(Customers
+    with \textgreater1 order in 90 days) / (Total customers acquired in period)}
+    \\ \midrule\noalign{} 
+    
+    \textbf{3. Technical Logic} & \textbf{SQL / Code Snippet} \newline
+    & \texttt{COUNT(DISTINCT\ CASE\ WHEN\ order\_count\ \textgreater{}\ 1...)} \\ \cline{2-3}
+    & \textbf{Data Grain} & \emph{Daily by Region, Category, and Customer Segment.}
+    \\ \cline{2-3} & \textbf{Update Frequency} \newline & \emph{Daily (T+1)} \\ \midrule\noalign{}
+    
+    \textbf{4. Thresholds} & \textbf{Green (Healthy)} \newline & \emph{Baseline + 5\% (moving
+    average)} \\ \cline{2-3} & \textbf{Amber (Warning)} \newline & \emph{Within 2 Standard
+    Deviations \newline of Mean} \\ \cline{2-3} & \textbf{Red (Critical)} \newline & \emph{Outside 3
+    Standard Deviations \newline (XmR Signal)} \\ \midrule\noalign{} 
+    
+    \textbf{5. Governance}
+    & \textbf{Business Owner} & \emph{VP of Marketing (Accountable for \newline the outcome)}
+    \\ \cline{2-3} & \textbf{Data Owner} & \emph{BI Team / Aleksei (Responsible for
+    logic integrity)} \\ \midrule\noalign{} 
+    
+    \textbf{6. Interpretation} & \textbf{Common
+    Variances} & \emph{Is fluctuations driven by ``Mix'' (new vs.~old users) or ``Volume''?}
+    \\ \cline{2-3} & \textbf{Action Trigger} & \emph{If Red: Notify CRM team to launch
+    Win-back sequence.} \\
+\end{longtable}
+
+\egroup
+```
+
+Source:
+[Frequentist.org](https://frequentist.org/posts/20260128-seven-step-kpi-blueprint/)

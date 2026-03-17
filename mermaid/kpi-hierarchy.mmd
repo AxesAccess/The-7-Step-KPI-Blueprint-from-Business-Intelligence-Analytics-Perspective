@@ -1,0 +1,30 @@
+graph TD
+    subgraph Strategic ["Level 1: Strategic"]
+        A[Net Profit / ARR]
+    end
+
+    subgraph Tactical ["Level 2: Tactical"]
+        B1[Customer Acquisition Cost]
+        B2[Churn Rate]
+        B3[Average Order Value]
+    end
+
+    subgraph Operational ["Level 3: Operational"]
+        C1[Ad Spend / Clicks]
+        C2[Support Ticket Vol]
+        C3[Discount Usage]
+        C4[Landing Page Conv %]
+    end
+
+    A --- B1
+    A --- B2
+    A --- B3
+
+    B1 --- C1
+    B1 --- C4
+    B2 --- C2
+    B3 --- C3
+
+    style Strategic fill:#F8CECC,stroke:#333,stroke-width:2px
+    style Tactical fill:#E1D5E7,stroke:#333,stroke-width:1px
+    style Operational fill:#D5E8D4,stroke:#333,stroke-width:1px
